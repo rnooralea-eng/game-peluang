@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Probability Rush: The Learning Adventure</title>
+<meta name="claude:search" content="Game edukasi web Probability Rush untuk Matematika Wajib kelas XII, topik peluang dasar. Endless runner 3D tiga jalur ala Subway Surfers: kumpulkan koin, hindari rintangan, jawab lima soal pilihan ganda, isi refleksi, lalu unduh sertifikat PDF. Kontrol keyboard dan swipe.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--card:#fff;--ink:#2b2350;--soft:#efeaff;--pri:#ff5fa2;--sec:#7c4dff;--ok:#1fb86b;--bad:#ff4d4d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#2a2250;--ink:#f6f2ff;--soft:#3b3270}}
+:root[data-theme="dark"]{--card:#2a2250;--ink:#f6f2ff;--soft:#3b3270}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(#4cc9f0,#a0e7ff 55%,#c8f7b5 55%,#7ddc6b);overflow-x:hidden}
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.cloud{position:absolute;width:140px;height:46px;background:#fff;border-radius:50px;opacity:.9;animation:drift linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud:before{width:60px;height:60px;top:-28px;left:22px}.cloud:after{width:46px;height:46px;top:-18px;left:68px}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.sun{position:absolute;top:8%;right:8%;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7a8,#ffd60a 60%,#ff9f1c);box-shadow:0 0 60px #ffe66d;animation:pulse 3s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.fl{position:absolute;font-size:34px;animation:float 6s ease-in-out infinite;opacity:.85}
+@keyframes float{50%{transform:translateY(-26px) rotate(14deg)}}
+.ground{position:absolute;bottom:0;left:0;right:0;height:44%;background:repeating-linear-gradient(90deg,#6fd35c 0 60px,#62c852 60px 120px);animation:scroll 1s linear infinite}
+@keyframes scroll{to{background-position:-120px 0}}
+#app{position:relative;max-width:780px;margin:0 auto;padding:16px}
+.screen{display:none;animation:pop .5s}.screen.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.card{background:var(--card);border-radius:26px;padding:22px;box-shadow:0 8px 0 rgba(60,30,120,.25),0 18px 40px rgba(60,30,120,.25);border:4px solid #fff}
+.center{text-align:center}
+h1{font-size:clamp(38px,10vw,70px);margin:6px 0 0;line-height:.95;font-weight:900;color:#fff;-webkit-text-stroke:3px #5b2bd6;paint-order:stroke fill;text-shadow:0 5px 0 #5b2bd6,0 10px 0 #3a1a9e,0 16px 20px rgba(0,0,0,.3);transform:rotate(-2deg)}
+h1.s{font-size:clamp(28px,7vw,46px)}
+.sub{display:inline-block;margin:18px 0 8px;background:var(--pri);color:#fff;font-weight:900;letter-spacing:3px;padding:8px 20px;border-radius:40px;box-shadow:0 5px 0 #c42a73;font-size:clamp(13px,3.6vw,18px)}
+.tag{font-weight:800;color:#2b2350;background:#ffe66d;display:inline-block;padding:5px 16px;border-radius:12px;box-shadow:0 4px 0 #d9a900;margin-bottom:10px}
+.btn{font:inherit;font-weight:900;font-size:20px;color:#fff;background:linear-gradient(#ffa63d,#ff6a00);border:0;border-radius:18px;padding:14px 30px;box-shadow:0 7px 0 #b34700,0 12px 18px rgba(0,0,0,.25);cursor:pointer;margin:6px}
+.btn:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 #b34700}
+.btn:disabled{background:#b9b3cf;box-shadow:0 7px 0 #8d86a8;cursor:not-allowed}
+.btn.g{background:linear-gradient(#3fe08a,#16a85a);box-shadow:0 7px 0 #0d7a40}
+.btn.b{background:linear-gradient(#6cc4ff,#2c7be5);box-shadow:0 7px 0 #1a4f9e}
+.btn.big{font-size:28px;padding:18px 60px}
+.grid{display:grid;gap:8px;grid-template-columns:1fr 1fr}.grid .btn{margin:6px 4px;padding:22px 8px;font-size:18px}
+input,textarea{font:inherit;width:100%;border:4px solid var(--sec);border-radius:16px;padding:13px 16px;font-size:18px;background:var(--card);color:var(--ink);outline:none}
+.nmrow{display:flex;align-items:center;gap:10px}.nmrow .ic{font-size:44px}
+label{display:block;font-weight:900;margin:12px 0 8px;text-align:left}
+.hello{min-height:30px;font-weight:900;font-size:20px;color:var(--sec);margin:8px 0}
+.stage{height:190px;position:relative}
+.hero{position:absolute;bottom:14px;left:50%;width:90px;height:110px;margin-left:-45px;animation:ready 1.2s ease-in-out infinite}
+.hero .body{position:absolute;top:0;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffe3f1,#ff5fa2 45%,#c2185b);box-shadow:inset -8px -10px 14px rgba(0,0,0,.25)}
+.eye{position:absolute;top:32px;width:20px;height:24px;background:#fff;border-radius:50%}
+.eye:after{content:"";position:absolute;width:10px;height:12px;background:#222;border-radius:50%;top:6px;left:7px}
+.e1{left:18px}.e2{left:52px}
+.smile{position:absolute;left:32px;top:60px;width:26px;height:14px;border-bottom:5px solid #7a0b3e;border-radius:0 0 30px 30px}
+.cap{position:absolute;top:-6px;left:8px;width:74px;height:30px;background:linear-gradient(#5ee0ff,#1590d8);border-radius:40px 40px 6px 6px;box-shadow:0 3px 0 #0b5f94}
+.cap:after{content:"";position:absolute;right:-16px;bottom:0;width:34px;height:9px;background:#0b5f94;border-radius:8px}
+.leg{position:absolute;bottom:0;width:20px;height:28px;background:#5b2bd6;border-radius:10px 10px 14px 14px}
+.leg.l{left:20px;animation:legL .35s linear infinite}.leg.r{left:50px;animation:legR .35s linear infinite}
+@keyframes legL{50%{transform:translateY(-12px) rotate(25deg)}}@keyframes legR{50%{transform:translateY(-12px) rotate(-25deg)}}
+@keyframes ready{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px) scale(.96,1.05)}}
+.shadow{position:absolute;bottom:-6px;left:8px;width:74px;height:14px;background:rgba(0,0,0,.25);border-radius:50%}
+.tb{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:9;display:flex;gap:8px}
+.tb button{width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:var(--sec);color:#fff;font-size:20px;cursor:pointer}
+.tb button.off{background:#8d86a8;opacity:.8}
+ul.l{text-align:left;line-height:1.8;font-weight:700;padding-left:22px;font-size:18px}
+.hud{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:900;margin-bottom:10px}
+.hud span{background:var(--card);padding:6px 14px;border-radius:20px;border:3px solid #fff}
+.gw{position:relative;border-radius:20px;overflow:hidden;border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.3);background:#4cc9f0}
+#gc{width:100%;height:auto;display:block;touch-action:none}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(40,20,90,.7);overflow:auto;padding:10px}.ov.on{display:flex}
+.ov .card{width:100%;max-height:100%;overflow:auto;padding:16px}
+.q{font-size:19px;font-weight:800;line-height:1.4;margin:6px 0 10px;text-align:left}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-weight:800;font-size:17px;color:var(--ink);background:var(--soft);border:3px solid transparent;border-radius:14px;padding:10px 14px;margin:7px 0;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.opt.ok{background:#c7f5dc;border-color:var(--ok);color:#0a5a30}.opt.no{background:#ffd5d5;border-color:var(--bad);color:#8a1010}
+.fb{font-weight:700;margin:8px 0;text-align:left}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.chip{font:inherit;font-weight:900;border:3px solid var(--sec);background:var(--card);color:var(--ink);border-radius:14px;padding:8px 14px;cursor:pointer}
+.chip.on{background:var(--sec);color:#fff}
+.mat{text-align:left;font-size:17px;line-height:1.6}.mat .fm{background:var(--soft);border-radius:14px;padding:10px;text-align:center;font-weight:900;font-size:20px;margin:8px 0}
+.big{font-size:64px;font-weight:900;color:var(--sec)}
+.cwrap{background:#fff;border-radius:14px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+#cert{width:100%;height:auto;display:block}
+.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.flash{animation:fl .4s}@keyframes fl{30%{box-shadow:0 0 0 8px var(--bad)}}
+@media (max-width:480px){.btn{font-size:17px;padding:12px 20px}.card{padding:16px}}
+@media (prefers-reduced-motion:reduce){.cloud,.fl,.ground,.sun{animation:none}}
+</style>
+</head>
+<body>
+<div id="bg"><div class="sun"></div><div class="ground"></div></div>
+<div class="tb"><button id="mu" aria-label="Musik">🎵</button><button id="fx" aria-label="Efek suara">🔊</button></div>
+<div id="app">
+
+<section class="screen on center" id="s-intro">
+  <div class="tag">MATEMATIKA WAJIB KELAS XII</div>
+  <h1>PROBABILITY<br>RUSH</h1>
+  <div class="sub">THE LEARNING ADVENTURE</div>
+  <div class="stage" id="introHero"></div>
+  <div class="card">
+    <div class="nmrow"><span class="ic">🧑‍🎓</span><div style="flex:1"><label for="nm" style="margin:0 0 6px">MASUKKAN NAMA LENGKAP KAMU</label><input id="nm" maxlength="40" autocomplete="name" placeholder="Ketik namamu di sini"></div></div>
+    <div class="hello" id="hello" aria-live="polite"></div>
+    <button class="btn g big" id="start" disabled>START ▶</button>
+  </div>
+</section>
+
+<section class="screen center" id="s-menu">
+  <h1 class="s">MENU UTAMA</h1>
+  <div class="card" style="margin-top:22px">
+    <div class="hello" id="menuHello" style="font-size:22px"></div>
+    <div class="grid">
+      <button class="btn b" data-go="tujuan">🎯 Tujuan Pembelajaran</button>
+      <button class="btn g" data-go="materi">📚 Materi Pembelajaran</button>
+      <button class="btn" data-go="latihan">🏃 Latihan Materi</button>
+      <button class="btn" style="background:linear-gradient(#ff7ab8,#e0357f);box-shadow:0 7px 0 #a3185a" id="mRef" data-go="ref" disabled>🔒 Refleksi</button>
+    </div>
+    <div style="font-size:14px;margin-top:8px;opacity:.8">Refleksi terbuka setelah Latihan Materi selesai.</div>
+    <button class="btn" id="mCert" style="display:none" data-go="cert">🏅 LIHAT SERTIFIKAT</button>
+  </div>
+</section>
+
+<section class="screen center" id="s-tujuan">
+  <h1 class="s">TUJUAN PEMBELAJARAN</h1>
+  <div class="card" style="margin-top:22px"><p style="font-weight:800;text-align:left">Setelah mengikuti pembelajaran, peserta didik diharapkan mampu:</p>
+  <ul class="l"><li>🎲 Memahami konsep dasar peluang.</li><li>🔎 Mengidentifikasi ruang sampel dan titik sampel.</li><li>📌 Menentukan kejadian dalam suatu percobaan.</li><li>🧮 Menghitung peluang suatu kejadian sederhana.</li><li>🔁 Menentukan peluang kejadian komplemen.</li><li>🌍 Menyelesaikan permasalahan sehari-hari yang berkaitan dengan peluang.</li></ul>
+  <button class="btn g" data-go="materi">LANJUT KE MATERI ▶</button><button class="btn b" data-go="menu">MENU</button></div>
+</section>
+
+<section class="screen center" id="s-materi">
+  <h1 class="s">PELUANG DASAR</h1>
+  <div class="chips" id="chips"></div>
+  <div class="card"><div class="mat" id="mBody"></div>
+  <div class="row"><button class="btn b" id="mPrev">◀ Kembali</button><button class="btn g" id="mNext">Lanjut ▶</button></div></div>
+</section>
+
+<section class="screen" id="s-game">
+  <div class="hud"><span id="hScore">⭐ 0</span><span id="hCoin">🪙 0</span><span id="hQ">Soal 1 dari 5</span></div>
+  <div class="gw" id="gw"><canvas id="gc" width="760" height="480"></canvas>
+    <div class="ov on" id="ovS"><div class="card center"><h2 style="margin:0">🏃 LATIHAN MATERI</h2>
+      <ul class="l" style="font-size:16px"><li>Karakter berlari otomatis di 3 jalur.</li><li>Geser kiri/kanan (swipe) atau tombol ← →, A D.</li><li>Lompat: swipe ke atas, ↑, W, atau Spasi.</li><li>Kumpulkan 🪙. Lompati kotak oranye, hindari balok ungu dengan pindah jalur.</li><li>Di tiap gerbang muncul 1 soal. Total 5 soal.</li></ul>
+      <button class="btn g big" id="run">MULAI LARI!</button></div></div>
+    <div class="ov" id="ovQ"></div>
+  </div>
+  <div class="row"><button class="btn b" id="gl">◀</button><button class="btn" id="gj">⤒ LOMPAT</button><button class="btn b" id="gr">▶</button></div>
+</section>
+
+<section class="screen center" id="s-hasil">
+  <div class="card"><h2 style="margin:0">🎉 HASIL NILAI</h2><div class="big" id="hNilai"></div>
+  <p style="font-weight:800;font-size:19px" id="hDet"></p>
+  <button class="btn g big" id="toRef">LANJUT KE REFLEKSI ▶</button></div>
+</section>
+
+<section class="screen" id="s-ref">
+  <div class="card"><div class="tag">REFLEKSI</div>
+    <label for="r1">1. Apa hal baru yang kamu pelajari dari materi peluang?</label><textarea id="r1" rows="2"></textarea>
+    <label>2. Apakah kamu sudah memahami konsep dasar peluang?</label>
+    <div class="chips" id="r2"><button class="chip" data-v="Sudah paham">😄 Sudah paham</button><button class="chip" data-v="Cukup paham">🙂 Cukup paham</button><button class="chip" data-v="Belum paham">🤔 Belum paham</button></div>
+    <label for="r3a">3. Bagian materi yang paling mudah dipahami:</label><input id="r3a">
+    <label for="r3b">Bagian materi yang paling sulit dipahami:</label><input id="r3b">
+    <label for="r4">4. Bagaimana penerapan konsep peluang dalam kehidupan sehari-hari?</label><textarea id="r4" rows="2"></textarea>
+    <div class="row"><button class="btn g" id="refDone" disabled>LANJUTKAN KE SERTIFIKAT ▶</button></div>
+    <div style="font-size:13px;text-align:center;opacity:.8">Semua pertanyaan wajib dijawab.</div></div>
+</section>
+
+<section class="screen center" id="s-cert">
+  <h2 style="color:#fff;text-shadow:0 3px 0 #5b2bd6;margin:6px 0 12px">🎉 Selamat! 🎉</h2>
+  <div class="cwrap"><canvas id="cert" width="1600" height="1131"></canvas></div>
+  <div class="row"><button class="btn g" id="dl">DOWNLOAD SERTIFIKAT</button><button class="btn" id="again">MAIN LAGI</button><button class="btn b" data-go="menu">KEMBALI KE MENU</button></div>
+  <div class="fb" id="dlmsg" style="color:#fff;font-weight:800;text-shadow:0 2px 0 #5b2bd6;text-align:center"></div>
+</section>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var player="",G,done={q:false,r:false};
+
+/* background */
+var bg=$("bg");
+for(var i=0;i<6;i++){var c=document.createElement("div");c.className="cloud";c.style.top=(4+Math.random()*30)+"%";c.style.animationDuration=(40+Math.random()*40)+"s";c.style.animationDelay=(-Math.random()*60)+"s";bg.appendChild(c)}
+["🎲","🪙","🃏","⭐","🎯","🎈","🔢","🍀"].forEach(function(e,i){var f=document.createElement("div");f.className="fl";f.textContent=e;f.style.left=(6+i*12)+"%";f.style.top=(14+(i%3)*14)+"%";f.style.animationDelay=(-i*.7)+"s";bg.appendChild(f)});
+$("introHero").innerHTML='<div class="hero"><div class="shadow"></div><div class="leg l"></div><div class="leg r"></div><div class="body"><div class="eye e1"></div><div class="eye e2"></div><div class="smile"></div><div class="cap"></div></div></div>';
+
+/* audio */
+var ac,timer,step=0,musicOn=true,fxOn=true;
+var mel=[523,659,784,659,523,659,784,1047,880,784,659,784,698,659,587,523];
+function tone(f,t,v,d,dl,sl){if(!ac)return;var s=ac.currentTime+(dl||0),o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,s);if(sl)o.frequency.exponentialRampToValueAtTime(sl,s+d);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d)}
+function tick(){if(!musicOn)return;var f=mel[step%16];tone(f,"square",.03,.2);if(step%2===0)tone(f/2,"triangle",.05,.25);step++}
+function startMusic(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();if(!timer)timer=setInterval(tick,210)}catch(e){}}
+document.addEventListener("pointerdown",startMusic,{once:true});
+$("mu").onclick=function(){musicOn=!musicOn;this.classList.toggle("off",!musicOn)};
+$("fx").onclick=function(){fxOn=!fxOn;this.classList.toggle("off",!fxOn);this.textContent=fxOn?"🔊":"🔇"};
+var SFX={jump:function(){tone(300,"sine",.08,.2,0,700)},coin:function(){tone(988,"square",.05,.08);tone(1319,"square",.05,.15,.07)},dodge:function(){tone(500,"triangle",.04,.12,0,250)},hit:function(){tone(150,"sawtooth",.08,.25,0,60)},
+ok:function(){tone(784,"square",.06,.12);tone(1047,"square",.06,.25,.11)},bad:function(){tone(220,"sawtooth",.06,.25,0,150);tone(150,"sawtooth",.06,.3,.15)},
+fin:function(){[523,659,784,1047].forEach(function(f,i){tone(f,"square",.06,.2,i*.12)})},cert:function(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){tone(f,"triangle",.08,.3,i*.14)})}};
+function sfx(n){if(fxOn&&ac)SFX[n]()}
+
+/* navigation */
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});$("s-"+id).classList.add("on");window.scrollTo(0,0)}
+function refreshMenu(){$("mRef").disabled=!done.q;$("mRef").textContent=done.q?"📝 Refleksi":"🔒 Refleksi";$("mCert").style.display=done.r?"inline-block":"none"}
+function go(t){
+  if(t==="menu"){refreshMenu();show("menu")}
+  else if(t==="materi"){mat(0);show("materi")}
+  else if(t==="latihan"){resetG();$("ovS").classList.add("on");$("ovQ").classList.remove("on");updHud();show("game")}
+  else if(t==="ref"){if(done.q)show("ref")}
+  else if(t==="cert"){if(done.r){drawCert();show("cert");sfx("cert")}}
+  else show(t)}
+document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"))})});
+
+/* intro name */
+var nm=$("nm");
+nm.addEventListener("input",function(){var v=nm.value.trim();$("start").disabled=!v;$("hello").textContent=v?"Halo, "+v+"! 👋":""});
+function begin(){var v=nm.value.trim();if(!v)return;player=v;$("menuHello").textContent="Selamat datang, "+player+"!";go("menu")}
+$("start").onclick=begin;nm.addEventListener("keydown",function(e){if(e.key==="Enter")begin()});
+
+/* materi */
+var M=[
+["A. Pengertian Peluang","<p>Peluang adalah <b>ukuran kemungkinan</b> terjadinya suatu kejadian.</p><p>Contoh: peluang muncul sisi angka saat koin dilempar adalah setengah, karena ada dua sisi yang sama mungkin muncul. 🪙</p>"],
+["B. Percobaan, Ruang Sampel, Titik Sampel","<p><b>Percobaan</b>: kegiatan yang menghasilkan kemungkinan tertentu.</p><p><b>Ruang sampel (S)</b>: himpunan semua hasil yang mungkin.</p><p><b>Titik sampel</b>: setiap anggota ruang sampel.</p><p>🎲 Dadu: S = {1, 2, 3, 4, 5, 6}, n(S) = 6.<br>🪙 Koin: S = {A, G}, n(S) = 2.<br>🃏 Kartu angka 1 sampai 5: S = {1, 2, 3, 4, 5}.</p>"],
+["C. Kejadian","<p><b>Kejadian</b> adalah himpunan bagian dari ruang sampel, yaitu hasil yang kita harapkan.</p><p>Contoh: pada pelemparan dadu, kejadian A = muncul mata dadu genap, sehingga A = {2, 4, 6} dan n(A) = 3.</p>"],
+["D. Peluang Suatu Kejadian","<div class='fm'>P(A) = n(A) / n(S)</div><p>P(A) = peluang kejadian A<br>n(A) = banyak hasil yang diharapkan<br>n(S) = banyak anggota ruang sampel</p><p>🎲 Dadu, A = mata kurang dari 3 = {1, 2}: P(A) = 2/6 = 1/3.<br>🪙 Koin, A = angka: P(A) = 1/2.</p>"],
+["E. Kisaran Nilai Peluang","<div class='fm'>0 ≤ P(A) ≤ 1</div><p>Peluang 0 berarti <b>mustahil</b>, contoh: dadu muncul mata 7.<br>Peluang 1 berarti <b>pasti</b>, contoh: dadu muncul mata kurang dari 7.</p><p>Nilai peluang tidak pernah negatif dan tidak pernah lebih dari 1.</p>"],
+["F. Peluang Komplemen","<div class='fm'>P(Aᶜ) = 1 − P(A)</div><p>Peluang kejadian A tidak terjadi.</p><p>Contoh: dadu dilempar, A = muncul mata 6, P(A) = 1/6. Maka peluang tidak muncul mata 6 adalah P(Aᶜ) = 1 − 1/6 = 5/6. 🎲</p>"]];
+var mi=0;
+function mat(i){mi=i;$("mBody").innerHTML="<h2 style='margin-top:0;color:var(--sec)'>"+M[i][0]+"</h2>"+M[i][1];
+  var ch=$("chips");ch.innerHTML="";M.forEach(function(m,k){var b=document.createElement("button");b.className="chip"+(k===i?" on":"");b.textContent=m[0].charAt(0);b.onclick=function(){mat(k)};ch.appendChild(b)});
+  $("mPrev").style.visibility=i?"visible":"hidden";$("mNext").textContent=i<5?"Lanjut ▶":"KE LATIHAN 🏃"}
+$("mPrev").onclick=function(){if(mi>0)mat(mi-1)};
+$("mNext").onclick=function(){if(mi<5)mat(mi+1);else go("latihan")};
+
+/* game */
+var cv=$("gc"),g=cv.getContext("2d"),GW=760,GH=480,HY=170,PZ=3,QD=240;
+var Q=[
+{d:"Mudah",q:"Sebuah dadu dilempar satu kali. Peluang muncul mata dadu genap adalah ...",o:["1/6","1/3","1/2","2/3","5/6"],a:2,e:"Kejadian A = {2, 4, 6}, n(A) = 3 dan n(S) = 6. Jadi P(A) = 3/6 = 1/2."},
+{d:"Mudah",q:"Dua uang logam dilempar bersamaan. Banyak anggota ruang sampelnya adalah ...",o:["2","3","4","6","8"],a:2,e:"S = {AA, AG, GA, GG}, jadi n(S) = 4."},
+{d:"Sedang",q:"Sebuah kartu diambil acak dari kartu bernomor 1 sampai 10. Peluang terambil kartu kelipatan 3 adalah ...",o:["1/10","1/5","3/10","2/5","1/2"],a:2,e:"Kelipatan 3 adalah {3, 6, 9}, n(A) = 3. Jadi P(A) = 3/10."},
+{d:"Sedang",q:"Manakah yang TIDAK mungkin menjadi nilai suatu peluang?",o:["0","1/4","0,9","1","5/4"],a:4,e:"Nilai peluang harus 0 ≤ P ≤ 1. Nilai 5/4 = 1,25 lebih dari 1."},
+{d:"Sedang",q:"Kantong berisi 5 bola merah, 3 bola biru, dan 2 bola hijau. Satu bola diambil acak. Peluang terambil bola BUKAN merah adalah ...",o:["1/5","3/10","2/5","1/2","3/5"],a:3,e:"P(merah) = 5/10 = 1/2. Komplemen: P(bukan merah) = 1 − 1/2 = 1/2."}];
+function resetG(){G={st:"idle",dist:0,sp:12,t:0,lane:0,pl:0,jh:0,vy:0,coins:0,pts:0,qi:0,ok:0,bad:0,inv:0,next:30,obj:[]}}
+resetG();
+function sOf(z){return Math.min(1.185,1/(1+z/9))}
+function P(l,z){var s=sOf(z);return{x:GW/2+l*GW*.3*s,y:HY+(GH*.9-HY)*s,s:s,u:GW*.3*s}}
+function updHud(){$("hScore").textContent="⭐ "+(G.pts+Math.floor(G.dist));$("hCoin").textContent="🪙 "+G.coins;$("hQ").textContent="Soal "+Math.min(G.qi+1,5)+" dari 5"}
+function spawn(){
+  var a=Math.floor(Math.random()*3)-1,bl=[a];
+  if(Math.random()<.35){var b=a;while(b===a)b=Math.floor(Math.random()*3)-1;bl.push(b)}
+  var fr=[-1,0,1].filter(function(l){return bl.indexOf(l)<0});
+  bl.forEach(function(l){G.obj.push({a:G.next,l:l,t:Math.random()<.3?"tall":"box"})});
+  var f=fr[Math.floor(Math.random()*fr.length)];
+  for(var k=0;k<4;k++)G.obj.push({a:G.next-4+k*2.2,l:f,t:"c"});
+  G.next+=15+Math.random()*10}
+function jump(){if(G.st==="run"&&G.jh===0){G.vy=6.4;G.jh=.01;sfx("jump")}}
+function move(d){if(G.st==="run")G.lane=Math.max(-1,Math.min(1,G.lane+d))}
+function upd(dt){
+  G.t+=dt;G.sp=Math.min(34,12+G.t*.35);if(G.inv>0)G.inv-=dt;
+  G.dist+=G.sp*(G.inv>0?.7:1)*dt;
+  G.pl+=(G.lane-G.pl)*Math.min(1,dt*12);
+  if(G.jh>0){G.vy-=16*dt;G.jh+=G.vy*dt;if(G.jh<=0){G.jh=0;G.vy=0}}
+  while(G.next<G.dist+80)spawn();
+  G.obj=G.obj.filter(function(o){
+    var z=o.a-G.dist;
+    if(!o.d&&Math.abs(z-PZ)<.8&&Math.abs(G.pl-o.l)<.55){
+      if(o.t==="c"){o.d=1;G.coins++;G.pts+=10;sfx("coin")}
+      else if(G.inv<=0&&!(o.t==="box"&&G.jh>.6)){o.d=2;G.inv=1.6;G.t=Math.max(0,G.t-8);G.pts=Math.max(-Math.floor(G.dist),G.pts-30);sfx("hit");$("gw").classList.remove("flash");void $("gw").offsetWidth;$("gw").classList.add("flash")}
+    }
+    if(!o.d&&o.t!=="c"&&z<PZ-1.5){o.d=3;G.pts+=5;sfx("dodge")}
+    return z>-4});
+  if(G.qi<5&&G.dist>=QD*(G.qi+1))showQ();
+  updHud()}
+function draw(){
+  var sk=g.createLinearGradient(0,0,0,HY);sk.addColorStop(0,"#3ab4f2");sk.addColorStop(1,"#bdeeff");g.fillStyle=sk;g.fillRect(0,0,GW,HY+2);
+  g.fillStyle="#ffe14d";g.beginPath();g.arc(620,70,36,0,7);g.fill();
+  g.fillStyle="#fff";for(var c=0;c<4;c++){var cx=((c*230-G.t*14)%(GW+200)+GW+200)%(GW+200)-100;g.beginPath();g.arc(cx,50+c%2*30,22,0,7);g.arc(cx+24,44+c%2*30,28,0,7);g.arc(cx+52,52+c%2*30,20,0,7);g.fill()}
+  [["#8ee08a",.01,34],["#5ccb6a",.016,20]].forEach(function(h,j){g.fillStyle=h[0];g.beginPath();g.moveTo(0,HY);for(var x=0;x<=GW;x+=20)g.lineTo(x,HY-h[2]-h[2]*.6*Math.sin((x+G.dist*(j+1)*1.5)*h[1]*3));g.lineTo(GW,HY);g.fill()});
+  g.fillStyle="#5fd25a";g.fillRect(0,HY,GW,GH-HY);
+  var n=Math.floor(G.dist/6),off=G.dist%6;
+  for(var k=0;k<34;k++){var z0=k*6-off,z1=z0+6,s0=sOf(z0),s1=sOf(z1),h0=GW*.45*s0,h1=GW*.45*s1;
+    var y0=HY+(GH*.9-HY)*s0,y1=HY+(GH*.9-HY)*s1;
+    g.fillStyle=(n+k)%2?"#9585e8":"#8474da";g.beginPath();g.moveTo(GW/2-h0,y0);g.lineTo(GW/2+h0,y0);g.lineTo(GW/2+h1,y1);g.lineTo(GW/2-h1,y1);g.fill();
+    g.fillStyle=(n+k)%2?"#ffd84d":"#ff9f1c";var e0=GW*.04*s0,e1=GW*.04*s1;
+    [-1,1].forEach(function(sg){g.beginPath();g.moveTo(GW/2+sg*(h0-e0),y0);g.lineTo(GW/2+sg*(h0+e0),y0);g.lineTo(GW/2+sg*(h1+e1),y1);g.lineTo(GW/2+sg*(h1-e1),y1);g.fill()})}
+  g.strokeStyle="rgba(255,255,255,.75)";g.lineWidth=3;[-.5,.5].forEach(function(l){g.beginPath();g.moveTo(GW/2+l*GW*.3*sOf(200),HY+(GH*.9-HY)*sOf(200));g.lineTo(GW/2+l*GW*.3*1.185,HY+(GH*.9-HY)*1.185);g.stroke()});
+  var os=G.obj.slice().sort(function(a,b){return b.a-a.a});
+  os.forEach(function(o){var z=o.a-G.dist;if(z<-1.5||z>150||o.d===1)return;var p=P(o.l,z);
+    if(o.t==="c"){var r=p.u*.2,w=Math.abs(Math.cos(G.t*5))*r+2;g.fillStyle="#ffc400";g.strokeStyle="#b8860b";g.lineWidth=2;g.beginPath();g.ellipse(p.x,p.y-p.u*.55,w,r,0,0,7);g.fill();g.stroke();return}
+    var w=p.u*.85,h=p.u*(o.t==="tall"?1.5:.6);
+    g.fillStyle=o.t==="tall"?"#7c4dff":"#ff7a1a";g.fillRect(p.x-w/2,p.y-h,w,h);
+    g.fillStyle=o.t==="tall"?"#a98aff":"#ffae66";g.beginPath();g.moveTo(p.x-w/2,p.y-h);g.lineTo(p.x-w*.38,p.y-h-p.u*.12);g.lineTo(p.x+w*.38,p.y-h-p.u*.12);g.lineTo(p.x+w/2,p.y-h);g.fill();
+    g.fillStyle="#ffe14d";g.fillRect(p.x-w/2,p.y-h*.6,w,h*.18);
+    if(o.t==="tall"){g.fillStyle="#fff";g.font="900 "+p.u*.5+"px sans-serif";g.textAlign="center";g.fillText("!",p.x,p.y-h*.12)}});
+  if(!(G.inv>0&&Math.floor(G.t*14)%2)){
+    var pp=P(G.pl,PZ),u=pp.u,r=u*.27,by=pp.y-G.jh*u*.9,lg=Math.sin(G.t*14)*r*.3*(G.jh>0?0:1);
+    g.fillStyle="rgba(0,0,0,"+(.3-G.jh*.12)+")";g.beginPath();g.ellipse(pp.x,pp.y,r*1.1,r*.3,0,0,7);g.fill();
+    g.fillStyle="#5b2bd6";g.fillRect(pp.x-r*.65,by-r*.6-lg,r*.5,r*.6);g.fillRect(pp.x+r*.15,by-r*.6+lg,r*.5,r*.6);
+    var cy=by-r*1.5,bd=g.createRadialGradient(pp.x-r*.35,cy-r*.4,r*.1,pp.x,cy,r*1.1);bd.addColorStop(0,"#ffe3f1");bd.addColorStop(.45,"#ff5fa2");bd.addColorStop(1,"#c2185b");
+    g.fillStyle=bd;g.beginPath();g.arc(pp.x,cy,r,0,7);g.fill();
+    g.fillStyle="#fff";g.beginPath();g.ellipse(pp.x-r*.3,cy-r*.05,r*.2,r*.25,0,0,7);g.ellipse(pp.x+r*.3,cy-r*.05,r*.2,r*.25,0,0,7);g.fill();
+    g.fillStyle="#222";g.beginPath();g.arc(pp.x-r*.3,cy,r*.1,0,7);g.arc(pp.x+r*.3,cy,r*.1,0,7);g.fill();
+    g.strokeStyle="#7a0b3e";g.lineWidth=3;g.beginPath();g.arc(pp.x,cy+r*.25,r*.25,.1,3);g.stroke();
+    g.fillStyle="#1590d8";g.beginPath();g.arc(pp.x,cy-r*.3,r*.95,Math.PI,0);g.fill();g.fillRect(pp.x,cy-r*.4,r*1.2,r*.18)}}
+var last=0;
+function loop(ts){var dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if($("s-game").classList.contains("on")){if(G.st==="run")upd(dt);else G.t+=dt*.3;draw()}
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+$("run").onclick=function(){startMusic();$("ovS").classList.remove("on");G.st="run"};
+document.addEventListener("keydown",function(e){var k=e.key;
+  if(k==="ArrowLeft"||k==="a"||k==="A"){move(-1);e.preventDefault()}
+  else if(k==="ArrowRight"||k==="d"||k==="D"){move(1);e.preventDefault()}
+  else if(k==="ArrowUp"||k==="w"||k==="W"||k===" "){jump();e.preventDefault()}});
+$("gl").onclick=function(){move(-1)};$("gr").onclick=function(){move(1)};$("gj").onclick=jump;
+var sx,sy;
+cv.addEventListener("pointerdown",function(e){sx=e.clientX;sy=e.clientY});
+cv.addEventListener("pointerup",function(e){var dx=e.clientX-sx,dy=e.clientY-sy;
+  if(Math.abs(dx)>25&&Math.abs(dx)>Math.abs(dy))move(dx>0?1:-1);else if(dy<-25)jump()});
+
+/* quiz */
+function showQ(){
+  G.st="q";var d=Q[G.qi],ov=$("ovQ");
+  ov.innerHTML='<div class="card"><div class="tag">Soal '+(G.qi+1)+' dari 5 · '+d.d+'</div><div class="q"></div><div id="qo"></div><div class="fb" id="qf"></div><div class="center"><button class="btn g" id="qn" style="display:none"></button></div></div>';
+  ov.querySelector(".q").textContent=d.q;
+  var box=$("qo");
+  d.o.forEach(function(t,i){var b=document.createElement("button");b.className="opt";b.textContent="ABCDE".charAt(i)+". "+t;b.onclick=function(){pick(i)};box.appendChild(b)});
+  ov.classList.add("on")}
+function pick(i){
+  var d=Q[G.qi],bs=$("qo").children,ok=i===d.a;
+  for(var k=0;k<bs.length;k++)bs[k].disabled=true;
+  bs[d.a].classList.add("ok");if(!ok)bs[i].classList.add("no");
+  if(ok){G.ok++;sfx("ok")}else{G.bad++;sfx("bad")}
+  $("qf").textContent=(ok?"✅ Benar! +20 poin. ":"❌ Salah. Jawaban benar: "+"ABCDE".charAt(d.a)+". ")+d.e;
+  var n=$("qn");n.textContent=G.qi<4?"LANJUT LARI ▶":"LIHAT HASIL ▶";n.style.display="inline-block";
+  n.onclick=function(){G.qi++;$("ovQ").classList.remove("on");
+    if(G.qi>=5)finish();else{G.st="run";G.inv=1.2;updHud()}}}
+function finish(){
+  G.st="end";done.q=true;
+  $("hNilai").textContent=G.ok*20+" / 100";
+  $("hDet").textContent="✅ Benar: "+G.ok+"   ❌ Salah: "+G.bad+"   🪙 Koin: "+G.coins+"   ⭐ Skor lari: "+(G.pts+Math.floor(G.dist));
+  sfx("fin");show("hasil")}
+$("toRef").onclick=function(){go("ref")};
+
+/* refleksi */
+var r2v="";
+document.querySelectorAll("#r2 .chip").forEach(function(b){b.onclick=function(){document.querySelectorAll("#r2 .chip").forEach(function(x){x.classList.remove("on")});b.classList.add("on");r2v=b.getAttribute("data-v");chk()}});
+function chk(){$("refDone").disabled=!(r2v&&$("r1").value.trim().length>=5&&$("r3a").value.trim().length>=2&&$("r3b").value.trim().length>=2&&$("r4").value.trim().length>=5)}
+["r1","r3a","r3b","r4"].forEach(function(i){$(i).addEventListener("input",chk)});
+$("refDone").onclick=function(){done.r=true;refreshMenu();go("cert")};
+$("again").onclick=function(){done={q:false,r:false};r2v="";["r1","r3a","r3b","r4"].forEach(function(i){$(i).value=""});document.querySelectorAll("#r2 .chip").forEach(function(x){x.classList.remove("on")});$("refDone").disabled=true;go("latihan")};
+
+/* sertifikat */
+var W=1600,H=1131;
+function star(x,cx,cy,r,col){x.fillStyle=col;x.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;x.lineTo(cx+rr*Math.cos(a),cy+rr*Math.sin(a))}x.closePath();x.fill()}
+function drawCert(){
+  var x=$("cert").getContext("2d"),sc=G.ok*20,ds=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  var bgc=x.createLinearGradient(0,0,W,H);bgc.addColorStop(0,"#fffdf3");bgc.addColorStop(1,"#fff1cf");x.fillStyle=bgc;x.fillRect(0,0,W,H);
+  var gold=x.createLinearGradient(0,0,W,H);gold.addColorStop(0,"#b8860b");gold.addColorStop(.5,"#ffd54a");gold.addColorStop(1,"#b8860b");
+  x.strokeStyle=gold;x.lineWidth=22;x.strokeRect(40,40,W-80,H-80);x.strokeStyle="#5b2bd6";x.lineWidth=5;x.strokeRect(78,78,W-156,H-156);x.strokeStyle=gold;x.lineWidth=3;x.strokeRect(96,96,W-192,H-192);
+  [[96,96],[W-96,96],[96,H-96],[W-96,H-96]].forEach(function(p){x.fillStyle="#ff5fa2";x.beginPath();x.arc(p[0],p[1],26,0,7);x.fill();star(x,p[0],p[1],20,"#fff")});
+  var cols=["#ff5fa2","#7c4dff","#1fb86b","#ff9f1c","#4cc9f0"];for(var i=0;i<9;i++)star(x,330+i*125,170,16,cols[i%5]);
+  x.textAlign="center";x.font="800 92px Georgia,'Times New Roman',serif";x.fillStyle="#5b2bd6";x.fillText("SERTIFIKAT PENGHARGAAN",W/2,290);
+  x.font="700 34px Georgia,serif";x.fillStyle="#7a6a2a";x.fillText("PROBABILITY RUSH · THE LEARNING ADVENTURE",W/2,345);
+  x.font="italic 36px Georgia,serif";x.fillStyle="#2b2350";x.fillText("Diberikan kepada:",W/2,425);
+  var size=112;x.font="italic 700 "+size+"px Georgia,serif";while(x.measureText(player).width>1200&&size>36){size-=4;x.font="italic 700 "+size+"px Georgia,serif"}
+  x.fillStyle="#c2185b";x.fillText(player,W/2,545);x.strokeStyle=gold;x.lineWidth=5;x.beginPath();x.moveTo(250,580);x.lineTo(W-250,580);x.stroke();
+  x.fillStyle="#2b2350";x.font="36px Georgia,serif";x.fillText("telah menyelesaikan game edukasi Probability Rush",W/2,650);
+  x.font="700 38px Georgia,serif";x.fillText("Materi: Peluang Dasar",W/2,716);x.fillText("Mata Pelajaran: Matematika Wajib Kelas XII",W/2,774);
+  var mx=W/2,my=925;
+  x.fillStyle="#e63946";x.beginPath();x.moveTo(mx-70,my-60);x.lineTo(mx-20,my-60);x.lineTo(mx-5,my+90);x.lineTo(mx-45,my+60);x.lineTo(mx-95,my+90);x.closePath();x.fill();
+  x.fillStyle="#3a86ff";x.beginPath();x.moveTo(mx+70,my-60);x.lineTo(mx+20,my-60);x.lineTo(mx+5,my+90);x.lineTo(mx+45,my+60);x.lineTo(mx+95,my+90);x.closePath();x.fill();
+  var mg=x.createRadialGradient(mx-25,my-25,10,mx,my,85);mg.addColorStop(0,"#fff4b0");mg.addColorStop(.6,"#ffc300");mg.addColorStop(1,"#b8860b");
+  x.fillStyle=mg;x.beginPath();x.arc(mx,my,85,0,7);x.fill();x.strokeStyle="#8a6200";x.lineWidth=6;x.stroke();
+  x.fillStyle="#8a6200";x.font="900 64px Georgia,serif";x.fillText(String(sc),mx,my+16);x.font="700 20px Georgia,serif";x.fillText("NILAI",mx,my-34);
+  star(x,mx-130,my-10,26,"#ffb703");star(x,mx+130,my-10,26,"#ffb703");star(x,mx-190,my+30,18,"#ff5fa2");star(x,mx+190,my+30,18,"#7c4dff");
+  x.fillStyle="#2b2350";x.font="700 26px Georgia,serif";x.fillText("Tanggal Penyelesaian",330,890);x.font="34px Georgia,serif";x.fillText(ds,330,940);
+  x.strokeStyle="#2b2350";x.lineWidth=2;x.beginPath();x.moveTo(170,860);x.lineTo(490,860);x.moveTo(W-490,860);x.lineTo(W-170,860);x.stroke();
+  x.font="700 26px Georgia,serif";x.fillText("Nilai Akhir",W-330,890);x.font="900 52px Georgia,serif";x.fillStyle="#5b2bd6";x.fillText(sc+" / 100",W-330,950)}
+function makePDF(cv2){return new Promise(function(res){cv2.toBlob(function(b){b.arrayBuffer().then(function(ab){
+  var jpg=new Uint8Array(ab),enc=new TextEncoder(),parts=[],len=0,off=[];
+  function push(d){var u=typeof d==="string"?enc.encode(d):d;parts.push(u);len+=u.length}
+  function obj(n,s){off[n]=len;push(n+" 0 obj\n"+s+"\nendobj\n")}
+  push("%PDF-1.4\n");obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");
+  obj(3,"<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Resources<</XObject<</Im0 4 0 R>>>>/Contents 5 0 R>>");
+  off[4]=len;push("4 0 obj\n<</Type/XObject/Subtype/Image/Width "+W+"/Height "+H+"/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length "+jpg.length+">>\nstream\n");push(jpg);push("\nendstream\nendobj\n");
+  var c="q 842 0 0 595 0 0 cm /Im0 Do Q";obj(5,"<</Length "+c.length+">>\nstream\n"+c+"\nendstream");
+  var xr=len;push("xref\n0 6\n0000000000 65535 f \n");for(var i=1;i<=5;i++)push(String(off[i]).padStart(10,"0")+" 00000 n \n");
+  push("trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n"+xr+"\n%%EOF");res(new Blob(parts,{type:"application/pdf"}))})},"image/jpeg",.95)})}
+$("dl").onclick=function(){
+  var msg=$("dlmsg");msg.textContent="";
+  var p=(window.claude&&window.claude.use)?window.claude.use("downloads"):Promise.resolve(null);
+  makePDF($("cert")).then(function(blob){return p.then(function(d){
+    if(!d){msg.textContent="Fitur unduh tidak tersedia di tampilan ini. Buka game ini langsung di claude.ai.";return}
+    var safe=player.replace(/[^\p{L}\p{N}_-]+/gu,"_").replace(/^_+|_+$/g,"")||"Peserta";
+    return d.save({filename:"Sertifikat-Probability-Rush-"+safe+".pdf",data:blob}).then(function(){msg.textContent="Sertifikat PDF tersimpan. ✅"})})
+  }).catch(function(e){msg.textContent=(e&&e.code==="declined")?"Unduhan dibatalkan.":"Unduhan gagal. Coba lagi."})};
+})();
+</script>
+</body>
+</html>
